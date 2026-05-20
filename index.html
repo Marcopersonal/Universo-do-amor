@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Meu Amor ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    overflow-x:hidden;
+    color:white;
+    min-height:100vh;
+    background:
+    radial-gradient(circle at top, #1b2735 0%, #090a0f 70%);
+}
+
+/* UNIVERSO */
+
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    background:url("https://www.transparenttextures.com/patterns/stardust.png");
+    opacity:0.7;
+    animation:moveStars 120s linear infinite;
+    z-index:-3;
+}
+
+@keyframes moveStars{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-2000px);
+    }
+}
+
+/* ROSAS DE FUNDO */
+
+.roses{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.rosa{
+    position:absolute;
+    font-size:35px;
+    opacity:0.15;
+    animation:flutuar 10s linear infinite;
+}
+
+@keyframes flutuar{
+    0%{
+        transform:translateY(100vh) rotate(0deg);
+    }
+
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+    }
+}
+
+/* CARD */
+
+.container{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px 15px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:30px;
+    max-width:850px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 0 40px rgba(255,255,255,0.08);
+}
+
+.coracao{
+    font-size:50px;
+    animation:pulse 1.5s infinite;
+    margin-bottom:10px;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+h1{
+    font-size:48px;
+    margin-bottom:25px;
+}
+
+.galeria{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.galeria img{
+    width:220px;
+    height:220px;
+    object-fit:cover;
+    border-radius:20px;
+    border:3px solid rgba(255,255,255,0.7);
+    transition:0.4s;
+    box-shadow:0 0 20px rgba(255,255,255,0.2);
+}
+
+.galeria img:hover{
+    transform:scale(1.05);
+}
+
+p{
+    font-size:20px;
+    line-height:1.9;
+    margin-bottom:20px;
+}
+
+/* BOTÃO */
+
+button{
+    margin-top:20px;
+    padding:16px 35px;
+    border:none;
+    border-radius:40px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    background:linear-gradient(45deg,#ff4f81,#ff758c);
+    color:white;
+    transition:0.3s;
+    box-shadow:0 0 25px rgba(255,105,180,0.5);
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 40px rgba(255,105,180,0.9);
+}
+
+/* ROSAS AO CLICAR */
+
+.chuva-rosa{
+    position:fixed;
+    top:-50px;
+    font-size:35px;
+    animation:cair 5s linear forwards;
+    pointer-events:none;
+    z-index:999;
+}
+
+@keyframes cair{
+    0%{
+        transform:translateY(-50px) rotate(0deg);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="roses" id="roses"></div>
+
+<div class="container">
+
+<div class="card">
+
+<div class="coracao">❤️</div>
+
+<h1>Meu Amor</h1>
+
+<div class="galeria">
+    <img src="foto1.jpg">
+    <img src="foto2.jpg">
+    <img src="foto3.jpg">
+</div>
+
+<p>
+Meu amor, eu te amo do tamanho do universo.
+Um amor tão grande quanto as estrelas,
+tão infinito quanto o céu que ilumina nossas noites.
+</p>
+
+<p>
+Às vezes eu erro, falho ou não consigo demonstrar tudo da forma perfeita,
+mas quero que você saiba que nunca é por mal.
+Meu coração sempre tenta encontrar a melhor forma de te amar.
+</p>
+
+<p>
+Eu gostaria de ser a pessoa perfeita para você,
+alguém que consiga transformar todos os seus dias em felicidade,
+alguém que faça você se sentir amada em cada detalhe.
+</p>
+
+<p>
+Mesmo com minhas imperfeições,
+meu amor por você continua sendo verdadeiro,
+intenso e infinito como o universo.
+</p>
+
+<button onclick="tocarMusica()">
+Nossa Música 🌹🎵
+</button>
+
+<audio id="musica" src="musica.mp3"></audio>
+
+</div>
+
+</div>
+
+<script>
+
+/* ROSAS AO FUNDO */
+
+const rosesContainer = document.getElementById("roses");
+
+for(let i=0;i<20;i++){
+
+    let rosa = document.createElement("div");
+
+    rosa.classList.add("rosa");
+
+    rosa.innerHTML = "🌹";
+
+    rosa.style.left = Math.random()*100 + "vw";
+
+    rosa.style.animationDuration =
+    (8 + Math.random()*10) + "s";
+
+    rosa.style.fontSize =
+    (20 + Math.random()*30) + "px";
+
+    rosesContainer.appendChild(rosa);
+}
+
+/* BOTÃO */
+
+function tocarMusica(){
+
+    document.getElementById("musica").play();
+
+    for(let i=0;i<30;i++){
+
+        let rosa = document.createElement("div");
+
+        rosa.classList.add("chuva-rosa");
+
+        rosa.innerHTML = "🌹";
+
+        rosa.style.left = Math.random()*100 + "vw";
+
+        rosa.style.animationDuration =
+        (3 + Math.random()*3) + "s";
+
+        rosa.style.fontSize =
+        (25 + Math.random()*30) + "px";
+
+        document.body.appendChild(rosa);
+
+        setTimeout(()=>{
+            rosa.remove();
+        },6000);
+    }
+}
+
+</script>
+
+</body>
+</html>
